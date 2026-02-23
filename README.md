@@ -19,6 +19,8 @@ A fully integrated IoT-based environmental monitoring system built on **ESP8266*
 ### Final Hardware Implementation
 ![Final Hardware](preview/circuit.jpg)
 
+---
+
 ## Features
 
 - WiFi-connected IoT device  
@@ -41,6 +43,8 @@ A fully integrated IoT-based environmental monitoring system built on **ESP8266*
    - Local OLED shows ALERT state  
 5. Threshold can be remotely modified from dashboard.  
 
+---
+
 ## Hardware Components
 
 | Component | Description |
@@ -50,6 +54,8 @@ A fully integrated IoT-based environmental monitoring system built on **ESP8266*
 | DHT22 | Temperature & Humidity Sensor |
 | SSD1306 OLED (128x64) | I2C Display |
 | Breadboard + Jumpers | Prototyping |
+
+---
 
 ## Cloud Integration
 
@@ -104,6 +110,8 @@ The email contains:
 - Humidity
 - Timestamp of alert
 
+---
+
 ## Security Configuration
 
 Sensitive credentials are isolated in `secrets.h`
@@ -124,6 +132,8 @@ Sensitive credentials are isolated in `secrets.h`
 #endif
 ```
 
+---
+
 ## Gas PPM Calculation
 
 The CO concentration is calculated using the MQ-9 sensor resistance model:
@@ -142,6 +152,8 @@ Where:
 
 NOTE: This measurement is approximate — calibration improves accuracy.
 
+---
+
 ## OLED Interface
 
 ### Display Sections
@@ -152,6 +164,8 @@ NOTE: This measurement is approximate — calibration improves accuracy.
 -   ALERT indicator when threshold exceeded
 
 The UI layout uses dynamic text centering and split-screen visualization.
+
+---
 
 ## Setup Instructions
 
@@ -166,6 +180,8 @@ The UI layout uses dynamic text centering and split-screen visualization.
 5. Create Email Endpoint
 6. Add Dashboard widgets
 
+---
+
 ## Threshold Logic
 
 ```C++
@@ -176,6 +192,8 @@ if (currentPPM > gasThreshold && !alertSent)
 -   Resets when ppm returns to safe range
 -   Configurable remotely (200–500 ppm range)
 
+---
+
 ## Engineering Considerations
 
 -   Non-blocking loop using `millis()`
@@ -185,9 +203,13 @@ if (currentPPM > gasThreshold && !alertSent)
 -   Separation of configuration and logic
 -   Memory-efficient design for ESP8266
 
+---
+
 ## License
 
 This project is licensed under the **MIT License**.
+
+---
 
 ## Final Note
 
